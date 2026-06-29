@@ -1,0 +1,58 @@
+ACME CORPORATION — ENGINEERING HANDBOOK
+Version 1.5 | Last Updated: March 2025
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CHAPTER 1: DEVELOPMENT WORKFLOW
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1.1 Branching Strategy
+We follow the GitFlow branching model:
+  - main: production-ready code only. Direct pushes are blocked.
+  - develop: integration branch. All feature branches merge here.
+  - feature/<ticket-id>-<short-description>: feature work. Branch from develop.
+  - hotfix/<ticket-id>: critical production fixes. Branch from main, merge to both
+    main and develop.
+  - release/<version>: release preparation. Branch from develop, merge to main.
+
+1.2 Pull Request Requirements
+All PRs must:
+  - Reference the corresponding Jira ticket (e.g. ENG-1234)
+  - Have at least 2 approvals from engineers on the team
+  - Pass all CI checks (unit tests, integration tests, linting, security scan)
+  - Not decrease code coverage below 80%
+  - Include updated documentation if the public API changes
+
+1.3 Deployment
+Deployments follow a three-environment pipeline: dev → staging → production.
+Production deployments require a change-management ticket approved by the
+Engineering Manager. Hotfixes bypass staging with CISO and EM approval.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CHAPTER 2: CODING STANDARDS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+2.1 Python
+- Style: PEP 8, enforced with Ruff and Black (line length 100)
+- Type hints required on all public functions and class methods
+- Docstrings: Google-style for all public modules, classes, and functions
+- Testing: pytest with fixtures; aim for 85%+ branch coverage
+
+2.2 TypeScript / Node.js
+- Style: ESLint + Prettier; strict TypeScript mode (noImplicitAny: true)
+- No `any` types in new code unless annotated with a justification comment
+- Testing: Jest; React components tested with React Testing Library
+
+2.3 Infrastructure
+- All infrastructure provisioned via Terraform; no manual console changes
+- Module registry: internal GitLab package registry
+- Secrets: AWS Secrets Manager only — never committed to source control
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+CHAPTER 3: ON-CALL ROTATIONS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+On-call is a 1-week rotation, Monday 09:00 UTC to the following Monday 09:00 UTC.
+Each engineer on-call receives a 1.5× day-rate supplement for the week.
+Escalation path: Primary on-call → Secondary on-call (backup) → Engineering Manager.
+P1 incidents: respond within 15 minutes. P2: respond within 1 hour.
+On-call engineers must be reachable by phone and have VPN access at all times.

@@ -1,0 +1,44 @@
+ACME CORPORATION — IT SECURITY POLICY
+Version 2.0 | Classification: Internal
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 1: PASSWORD POLICY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+All employee passwords must comply with the following requirements:
+- Minimum length: 12 characters
+- Must contain at least one uppercase letter, one lowercase letter, one digit,
+  and one special character (e.g. !, @, #, $)
+- Passwords expire every 90 days; the last 10 passwords cannot be reused
+- Multi-factor authentication (MFA) is mandatory for all systems since Q1 2024
+- Password managers are provided to all staff via the IT portal (1Password Enterprise)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 2: DATA CLASSIFICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Data is classified into four tiers:
+  Level 1 — Public: Press releases, marketing material. No restrictions.
+  Level 2 — Internal: General operational data. Employees only, no external sharing.
+  Level 3 — Confidential: Customer PII, financial data, contracts. Encrypted at rest
+            and in transit; access on a need-to-know basis.
+  Level 4 — Restricted: Encryption keys, audit logs, M&A data. Requires CISO approval
+            for access; logged in the SIEM system.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+SECTION 3: INCIDENT RESPONSE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+3.1 Reporting
+Security incidents must be reported to security@acme.com within 1 hour of detection.
+A ticket must be opened in the ITSM portal (ServiceNow) within 2 hours.
+
+3.2 Severity Levels
+  P1 — Critical: Active breach, ransomware. Incident commander paged immediately.
+  P2 — High: Suspected breach, data exfiltration attempt. Respond within 4 hours.
+  P3 — Medium: Phishing attempt, minor policy violation. Respond within 24 hours.
+  P4 — Low: General IT issues. Standard SLA applies (3 business days).
+
+3.3 Post-Incident Review
+A post-incident review (PIR) is mandatory for all P1 and P2 incidents. The PIR
+report must be submitted to the CISO within 5 business days of incident closure.
